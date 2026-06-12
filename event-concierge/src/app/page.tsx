@@ -159,7 +159,10 @@ function VenueCard({ venue, type }: { venue: { venueName: string; location: stri
             color: isIndian ? "#7A5C1E" : "#3A5A9B",
             border: isIndian ? "1px solid #E8D08A" : "1px solid #B8CCEF",
           }}>
-            {isIndian ? <IconCost /> : <IconDollar />}{venue.estimatedCost}
+            <span style={{ fontSize: "12px", fontWeight: 700 }}>
+              {isIndian ? "₹" : "$"}
+            </span>
+            {venue.estimatedCost}
           </span>
         </div>
       </div>
@@ -266,7 +269,7 @@ export default function Home() {
   const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch("/api/history").then((r) => r.json()).then((res) => { if (res.success) setHistory(res.data); }).catch(() => {}).finally(() => setHistoryLoading(false));
+    fetch("/api/history").then((r) => r.json()).then((res) => { if (res.success) setHistory(res.data); }).catch(() => { }).finally(() => setHistoryLoading(false));
   }, []);
 
   useEffect(() => {
